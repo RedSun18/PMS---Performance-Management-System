@@ -4,6 +4,10 @@ Auto-appended by `.github/workflows/deploy.yml` on every push to `main` that pas
 entry per deploy (date, short commit hash, commit subject), newest first. This is an
 operational log, not a curated summary — see [`CHANGELOG.md`](CHANGELOG.md) for that.
 
+## 2026-08-09 — `de27257`
+
+- Reframe presentation's architecture/security diagrams for an executive audience
+
 ## 2026-08-07 — `325e522`
 
 - Final pre-release pass: fix account 1500's real email, stray audit row, mobile input clipping

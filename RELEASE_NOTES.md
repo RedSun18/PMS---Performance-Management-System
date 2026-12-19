@@ -4,6 +4,10 @@ Auto-appended by `.github/workflows/deploy.yml` on every push to `main` that pas
 entry per deploy (date, short commit hash, commit subject), newest first. This is an
 operational log, not a curated summary — see [`CHANGELOG.md`](CHANGELOG.md) for that.
 
+## 2026-12-19 — `32b903b`
+
+- Log app, database, disk and memory state before a deploy restarts the app
+
 ## 2026-08-09 — `6ea8a39`
 
 - Redesign Deployment Architecture slide to match the deck's new visual language

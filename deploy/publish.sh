@@ -27,6 +27,20 @@ if ! command -v dotnet >/dev/null 2>&1; then
   exit 1
 fi
 
+# Pre-restart snapshot: the restart below destroys the evidence of why the app was down, and
+# this log is the only view of the server without SSH. Narrow and redacted: logs may be public.
+echo "==> Pre-deploy state"
+{
+  systemctl show pms-demo -p ActiveState -p SubState -p Result -p NRestarts -p ExecMainStatus -p InactiveEnterTimestamp
+  echo "-- containers"; docker ps -a --format '{{.Names}}: {{.Status}}'
+  echo "-- disk"; df -h /
+  echo "-- memory"; free -h
+  echo "-- uptime"; uptime -s
+  echo "-- recent app errors"
+  journalctl -u pms-demo --no-pager -n 400 | grep -iE 'exception|error|fail|fatal|killed|exited|denied|refused' | tail -30 \
+    | sed -E 's/(password|pwd|token)=[^; &"]*/\1=REDACTED/Ig; s/[[:alnum:]._%+-]+@[[:alnum:].-]+/REDACTED_EMAIL/g'
+} 2>&1 || true
+
 TS="$(date -u +%Y%m%d%H%M%S)"
 RELEASE_DIR="$RELEASES_DIR/$TS"
 GIT_COMMIT="$(git -C "$REPO_DIR" rev-parse --short HEAD)"

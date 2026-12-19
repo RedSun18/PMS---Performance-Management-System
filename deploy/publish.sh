@@ -113,6 +113,9 @@ echo "==> Ensuring PDF export (Chromium) apt dependencies (self-heals — see de
 chmod +x "$REPO_DIR/deploy/ensure-pdf-deps.sh"
 "$REPO_DIR/deploy/ensure-pdf-deps.sh"
 
+echo "==> Installing disk guard (see deploy/ensure-disk-guard.sh)"
+"$REPO_DIR/deploy/ensure-disk-guard.sh" || echo "!! disk guard install failed (non-fatal)"
+
 echo "==> Deploying static sites"
 "$REPO_DIR/deploy/publish-static-sites.sh" "$GIT_COMMIT" "$APP_VERSION" "$DEPLOY_TIMESTAMP"
 
